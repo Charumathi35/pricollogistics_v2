@@ -40,50 +40,61 @@
 		}
 	};
 
+	window.validateCaptcha = function (type) {
+		const input = document.getElementById(type + '-captcha-input');
+		const error = document.getElementById(type + '-captcha-error');
+		const userVal = input ? input.value.trim() : '';
+
+		if (!userVal || userVal.toUpperCase() !== (captchas[type] || '').toUpperCase()) {
+			if (input) {
+				input.classList.remove('captcha-success-border');
+				input.classList.add('captcha-error-border');
+				input.focus();
+			}
+			if (error) {
+				error.innerText = userVal ? 'Incorrect CAPTCHA code. Please try again.' : 'Please enter the CAPTCHA code.';
+				error.style.display = 'block';
+			}
+			window.refreshCaptcha(type);
+			return false;
+		}
+
+		if (error) {
+			error.style.display = 'none';
+		}
+		if (input) {
+			input.classList.remove('captcha-error-border');
+			input.classList.add('captcha-success-border');
+		}
+		return true;
+	};
+
 	function setupFormValidation(formSelector, type) {
 		const form = typeof formSelector === 'string' ? (document.getElementById(formSelector) || document.querySelector(formSelector)) : formSelector;
 		if (!form) return;
 
 		form.addEventListener('submit', function (e) {
-			const input = document.getElementById(type + '-captcha-input');
-			const error = document.getElementById(type + '-captcha-error');
-			const userVal = input ? input.value.trim() : '';
-
-			if (!userVal || userVal.toUpperCase() !== captchas[type].toUpperCase()) {
+			if (!window.validateCaptcha(type)) {
 				e.preventDefault();
 				e.stopPropagation();
-
-				if (input) {
-					input.classList.remove('captcha-success-border');
-					input.classList.add('captcha-error-border');
-					input.focus();
-				}
-				if (error) {
-					error.innerText = userVal ? 'Incorrect CAPTCHA code. Please try again.' : 'Please enter the CAPTCHA code.';
-					error.style.display = 'block';
-				}
-				window.refreshCaptcha(type);
 				return false;
 			}
 
-			// If captcha is correct
-			if (error) {
-				error.style.display = 'none';
+			// Enquire form uses its custom modal; only alert on Careers form where no modal exists
+			if (type === 'careers' && form.getAttribute('action') === '#') {
+				e.preventDefault();
+				alert('Form submitted successfully!');
+				form.reset();
+				window.refreshCaptcha(type);
 			}
-			if (input) {
-				input.classList.remove('captcha-error-border');
-				input.classList.add('captcha-success-border');
-			}
-			alert('Form submitted successfully!');
 			return true;
 		});
 	}
 
 	function init() {
-		// Enquire Form
+		// Enquire Form (validated via window.validateCaptcha inside enquireForm listener)
 		if (document.getElementById('enquireForm')) {
 			window.refreshCaptcha('enquire');
-			setupFormValidation('enquireForm', 'enquire');
 		}
 
 		// Careers Form
