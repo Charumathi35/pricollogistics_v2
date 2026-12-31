@@ -180,6 +180,34 @@
 		}
 	});
 
+	function initServiceProcessScroll() {
+		const stages = document.querySelectorAll('.service-process-stage');
+		if (!stages.length) return;
+
+		if (!('IntersectionObserver' in window)) {
+			stages.forEach(function (stage) {
+				stage.classList.add('is-revealed');
+			});
+			return;
+		}
+
+		const observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-revealed');
+					observer.unobserve(entry.target);
+				}
+			});
+		}, {
+			rootMargin: '0px 0px -12% 0px',
+			threshold: 0.15
+		});
+
+		stages.forEach(function (stage) {
+			observer.observe(stage);
+		});
+	}
+
 	function init() {
 		const consent = getConsent();
 		if (!consent) {
@@ -187,6 +215,7 @@
 		} else {
 			window.pricolHideBanner();
 		}
+		initServiceProcessScroll();
 	}
 
 	if (document.readyState === 'loading') {

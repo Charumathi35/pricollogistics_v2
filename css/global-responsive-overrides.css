@@ -3003,6 +3003,7 @@ article.page,
 
 /* ===== Phone and tablet polish ===== */
 @media (max-width: 767px) {
+
 	/* Justified text leaves wide gaps between words on narrow screens */
 	body p,
 	body .elementor-widget-text-editor,
@@ -3068,7 +3069,8 @@ article.page,
 }
 
 /* ===== Heading sizes on phones (portrait and landscape) — preserving custom banner & card headings ===== */
-@media (max-width: 767px), (max-height: 500px) and (max-width: 1024px) {
+@media (max-width: 767px),
+(max-height: 500px) and (max-width: 1024px) {
 	html body :is(h1, #_):not(#_):not(.global-page-banner *):not(.jkit-icon-box *):not(.wp-challenge-card *):not(.sus-intro-box *):not(.sus-row-text *):not(.sus-closing-card *):not(.service-diff-section *) {
 		font-size: 26px !important;
 		line-height: 1.3 !important;
@@ -3096,6 +3098,7 @@ article.page,
 
 /* Footer: Accreditations heading lines up with the other footer headings */
 @media (max-width: 1024px) {
+
 	html body .elementor-element-5947f5a5:not(#_),
 	html body .elementor-element-5947f5a5 .elementor-heading-title:not(#_) {
 		text-align: left !important;
@@ -3119,5 +3122,438 @@ article.page,
 		overflow: visible !important;
 		white-space: nowrap;
 		width: auto !important;
+	}
+}
+
+/* ==========================================================================
+   SERVICE PAGES - RIGHT SIDEBAR "HOW WE DELIVER" 3-STEP PROCESS CARD
+========================================================================== */
+.elementor-element-fa7673a,
+.elementor-element-511ab02,
+.elementor-element-4efbf045,
+.elementor-element-42befdf2 {
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: flex-start !important;
+	align-self: stretch !important;
+	overflow: visible !important;
+}
+
+.service-process-stage {
+	position: relative;
+	width: 100%;
+	--svc-v: 1;
+	--svc-c: 1;
+}
+
+.service-scroll-vehicle {
+	display: none;
+}
+
+@media (min-width: 1025px) {
+	.service-scroll-vehicle {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 12px;
+		padding: 8px 14px;
+		width: fit-content;
+		border-radius: 999px;
+		background: linear-gradient(135deg, #0F2A63 0%, #0473BA 100%);
+		color: #FFFFFF;
+		box-shadow: 0 10px 24px rgba(15, 42, 99, 0.22);
+		transform: translateX(-160px);
+		opacity: 0;
+		transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+		will-change: transform, opacity;
+		position: relative;
+		z-index: 3;
+	}
+
+	.service-process-stage.is-revealed .service-scroll-vehicle {
+		transform: translateX(0);
+		opacity: 1;
+	}
+
+	.service-scroll-vehicle-trail {
+		width: 24px;
+		height: 2px;
+		border-radius: 999px;
+		background: linear-gradient(90deg, rgba(125, 211, 252, 0) 0%, #7DD3FC 100%);
+	}
+
+	.service-scroll-vehicle-label {
+		font-family: "Century Gothic", "CenturyGothic", "AppleGothic", sans-serif;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		color: #E0F2FE;
+		white-space: nowrap;
+	}
+
+	.service-process-stage .service-process-card {
+		opacity: 0;
+		transform: translateX(-28px);
+		transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s, opacity 0.55s ease 0.16s;
+		will-change: opacity, transform;
+	}
+
+	.service-process-stage.is-revealed .service-process-card {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.service-process-card {
+	position: relative;
+	width: 100%;
+	background: #FFFFFF;
+	border: 1px solid #D7E3F4;
+	border-radius: 22px;
+	box-shadow: 0 20px 44px rgba(15, 42, 99, 0.11);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	font-family: "Century Gothic", "CenturyGothic", "AppleGothic", sans-serif;
+}
+
+.service-process-card::before,
+.service-process-card::after {
+	display: none;
+}
+
+.service-process-bg-sticker {
+	position: absolute;
+	right: -12px;
+	bottom: 72px;
+	width: 185px;
+	height: 185px;
+	color: rgba(4, 115, 186, 0.055);
+	pointer-events: none;
+	user-select: none;
+	z-index: 0;
+	transform: rotate(-8deg);
+}
+
+.service-process-bg-sticker svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.service-process-head {
+	position: relative;
+	z-index: 1;
+	padding: 22px 22px 14px;
+	background: linear-gradient(145deg, #071636 0%, #0F2A63 58%, #054E8A 100%);
+	color: #FFFFFF;
+}
+
+.service-process-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 1.4px;
+	text-transform: uppercase;
+	color: #E0F2FE;
+	background: rgba(56, 189, 248, 0.16);
+	border: 1px solid rgba(125, 211, 252, 0.34);
+	padding: 4px 11px;
+	border-radius: 999px;
+	margin-bottom: 8px;
+}
+
+.service-process-eyebrow::before {
+	content: "";
+	width: 6.5px;
+	height: 6.5px;
+	border-radius: 50%;
+	background: #38BDF8;
+	box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+}
+
+.service-process-title {
+	font-size: 21px;
+	font-weight: 700;
+	color: #FFFFFF !important;
+	margin: 0;
+	line-height: 1.26;
+}
+
+/* Live Animated Logistics Mini-Scene */
+.service-process-scene {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	padding: 8px 18px 14px;
+	height: 122px;
+	background: linear-gradient(180deg, #083B73 0%, #062859 100%);
+	border-bottom: 3px solid #38BDF8;
+	overflow: hidden;
+}
+
+.service-process-scene svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+@keyframes svcCargoMove {
+	0% { transform: translate(0, 0); opacity: 0; }
+	12% { opacity: 1; }
+	68% { transform: translate(78px, 0); opacity: 1; }
+	82% { transform: translate(92px, 0); opacity: 0; }
+	100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes svcTruckBounce {
+	0%, 100% { transform: translate(0, 0); }
+	25% { transform: translate(2px, -1.2px); }
+	50% { transform: translate(5px, 0.4px); }
+	75% { transform: translate(2px, -1px); }
+}
+
+@keyframes svcWheelSpin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+@keyframes svcPlaneTakeoff {
+	0% { transform: translate(-24px, 14px) rotate(0deg); opacity: 0; }
+	12% { transform: translate(-10px, 14px) rotate(0deg); opacity: 1; }
+	45% { transform: translate(22px, 10px) rotate(-5deg); opacity: 1; }
+	78% { transform: translate(58px, -14px) rotate(-8deg); opacity: 1; }
+	94% { transform: translate(74px, -22px) rotate(-9deg); opacity: 0; }
+	100% { transform: translate(-24px, 14px) rotate(0deg); opacity: 0; }
+}
+
+@keyframes svcCloudDrift {
+	0% { transform: translateX(18px); opacity: 0.7; }
+	50% { transform: translateX(-18px); opacity: 1; }
+	100% { transform: translateX(18px); opacity: 0.7; }
+}
+
+@keyframes svcShipBob {
+	0%, 100% { transform: translate(0, 0) rotate(-0.8deg); }
+	50% { transform: translate(6px, -3px) rotate(1.1deg); }
+}
+
+@keyframes svcCraneCycle {
+	0%, 100% { transform: translate(0, 0); }
+	25% { transform: translate(42px, 0); }
+	50% { transform: translate(42px, 18px); }
+	75% { transform: translate(42px, 0); }
+}
+
+@keyframes svcForkliftDrive {
+	0%, 100% { transform: translateX(0); }
+	40%, 65% { transform: translateX(88px); }
+}
+
+@keyframes svcForkLift {
+	0%, 35% { transform: translateY(0); }
+	50%, 65% { transform: translateY(-24px); }
+	85%, 100% { transform: translateY(0); }
+}
+
+@keyframes svcPulseBeacon {
+	0%, 100% { opacity: 0.35; transform: scale(0.9); }
+	50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes svcSmokeRise {
+	0% { transform: translate(0, 0) scale(0.7); opacity: 0.65; }
+	100% { transform: translate(-14px, -18px) scale(1.6); opacity: 0; }
+}
+
+@keyframes svcRoadDash {
+	0% { stroke-dashoffset: 0; }
+	100% { stroke-dashoffset: -28; }
+}
+
+.svc-anim-cargo { animation: svcCargoMove 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.svc-anim-cargo-delay { animation: svcCargoMove 2.8s cubic-bezier(0.4, 0, 0.2, 1) 1.4s infinite; }
+.svc-anim-truck { animation: svcTruckBounce 1.8s ease-in-out infinite; }
+.svc-anim-wheel { transform-box: fill-box; transform-origin: center; animation: svcWheelSpin 0.9s linear infinite; }
+.svc-anim-plane { transform-box: fill-box; transform-origin: center; animation: svcPlaneTakeoff 4.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.svc-anim-cloud { animation: svcCloudDrift 6s ease-in-out infinite; }
+.svc-anim-ship { transform-box: fill-box; transform-origin: center; animation: svcShipBob 3.6s ease-in-out infinite; }
+.svc-anim-crane { animation: svcCraneCycle 4.4s ease-in-out infinite; }
+.svc-anim-forklift { animation: svcForkliftDrive 4.8s ease-in-out infinite; }
+.svc-anim-forks { animation: svcForkLift 4.8s ease-in-out infinite; }
+.svc-anim-beacon { transform-box: fill-box; transform-origin: center; animation: svcPulseBeacon 1.4s ease-in-out infinite; }
+.svc-anim-smoke { animation: svcSmokeRise 2.4s ease-out infinite; }
+.svc-anim-road { stroke-dasharray: 8 6; animation: svcRoadDash 0.85s linear infinite; }
+
+.service-process-steps {
+	position: relative;
+	z-index: 1;
+	padding: 20px 20px 16px;
+	background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.service-process-steps::before {
+	content: "";
+	position: absolute;
+	left: 48px;
+	top: 42px;
+	bottom: 42px;
+	width: 2px;
+	background: linear-gradient(180deg, #93C5FD 0%, #E2E8F0 100%);
+	z-index: 0;
+}
+
+.service-process-step {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: flex-start;
+	gap: 13px;
+	padding: 11px 12px;
+	border-radius: 13px;
+	background: transparent;
+	border: 1px solid transparent;
+	transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.service-process-step:hover {
+	transform: translateX(4px);
+	background: #EFF6FF;
+	border-color: #BFDBFE;
+}
+
+.service-process-num {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: #EFF6FF;
+	border: 2px solid #FFFFFF;
+	box-shadow: 0 0 0 1.5px #93C5FD;
+	color: #0473BA;
+	font-size: 11.5px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: all 0.22s ease;
+}
+
+.service-process-step:hover .service-process-num {
+	background: #0473BA;
+	color: #FFFFFF;
+	box-shadow: 0 0 0 3px rgba(4, 115, 186, 0.2);
+	transform: scale(1.06);
+}
+
+.service-process-step-body h4 {
+	font-size: 14.5px;
+	font-weight: 700;
+	color: #0F2A63;
+	margin: 0 0 2px 0;
+	line-height: 1.3;
+}
+
+.service-process-step-body p {
+	font-size: 13px;
+	line-height: 1.5;
+	color: #475569;
+	margin: 0;
+}
+
+.service-process-foot {
+	position: relative;
+	z-index: 1;
+	padding: 4px 20px 20px;
+	background: #FFFFFF;
+}
+
+.service-process-cta {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	padding: 13px 20px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #0F2A63 0%, #0473BA 100%);
+	color: #FFFFFF !important;
+	font-size: 14.5px;
+	font-weight: 700;
+	text-decoration: none !important;
+	box-shadow: 0 10px 22px rgba(15, 42, 99, 0.18);
+	transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.service-process-cta:hover {
+	transform: translateY(-2px);
+	filter: brightness(1.07);
+	box-shadow: 0 14px 28px rgba(4, 115, 186, 0.26);
+	color: #FFFFFF !important;
+}
+
+.service-process-cta svg {
+	transition: transform 0.22s ease;
+}
+
+.service-process-cta:hover svg {
+	transform: translateX(3px);
+}
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+	.elementor-element-fa7673a,
+	.elementor-element-511ab02,
+	.elementor-element-4efbf045,
+	.elementor-element-42befdf2 {
+		flex: 0 0 330px !important;
+		width: 330px !important;
+		max-width: 340px !important;
+	}
+
+	.service-scroll-vehicle {
+		transform: translateX(-115px);
+	}
+
+	.service-process-stage.is-revealed .service-scroll-vehicle {
+		transform: translateX(0);
+	}
+
+	.service-process-title {
+		font-size: 19.5px;
+	}
+}
+
+@media (max-width: 1024px) {
+	.service-process-card {
+		margin-top: 12px;
+	}
+}
+
+@media (max-width: 640px) {
+	.service-process-head {
+		padding: 20px 18px 18px;
+	}
+
+	.service-process-title {
+		font-size: 19px;
+	}
+
+	.service-process-steps {
+		padding: 20px 18px 16px;
+		gap: 16px;
+	}
+
+	.service-process-steps::before {
+		left: 35px;
+	}
+
+	.service-process-foot {
+		padding: 0 18px 20px;
 	}
 }
